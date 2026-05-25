@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Doctor Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .layout{
+            display:flex;
+        }
+
+        .sidebar{
+
+            width:250px;
+            height:100vh;
+            background:#111827;
+            padding:30px;
+            position:fixed;
+            left:0;
+            top:0;
+
+        }
+
+        .sidebar h2{
+            color:#60a5fa;
+            margin-bottom:40px;
+        }
+
+        .sidebar button{
+
+            width:100%;
+            margin-top:15px;
+            text-align:left;
+            background:#1e293b;
+
+        }
+
+        .sidebar button:hover{
+            background:#2563eb;
+        }
+
+        .main-content{
+
+            margin-left:270px;
+            padding:40px;
+            width:100%;
+
+        }
+
+        .section{
+            display:none;
+        }
+
+        .active{
+            display:block;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Doctor Panel</h2>
+
+        <button onclick="showSection('availabilitySection')">
+            Update Availability
+        </button>
+
+        <button onclick="showSection('appointmentsSection')">
+            My Appointments
+        </button>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- UPDATE AVAILABILITY -->
+
+        <div id="availabilitySection" class="section active">
+
+            <h1>Update Availability</h1>
+
+            <input
+                    type="text"
+                    id="availability"
+                    placeholder="Example: 10AM-2PM">
+
+            <br>
+
+            <button onclick="updateAvailability()">
+                Update Availability
+            </button>
+
+        </div>
+
+
+
+        <!-- APPOINTMENTS -->
+
+        <div id="appointmentsSection" class="section">
+
+            <h1>My Appointments</h1>
+
+            <button onclick="loadDoctorAppointments()">
+                Load Appointments
+            </button>
+
+            <div id="appointments"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/doctor.js"></script>
+
+<script>
+
+function showSection(sectionId){
+
+    const sections =
+        document.querySelectorAll(".section");
+
+    sections.forEach(section => {
+
+        section.classList.remove("active");
+
+    });
+
+    document
+        .getElementById(sectionId)
+        .classList.add("active");
+}
+
+function logout(){
+
+    localStorage.clear();
+
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+
+</html>

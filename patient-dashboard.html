@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Patient Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .layout{
+            display:flex;
+        }
+
+        .sidebar{
+
+            width:250px;
+            height:100vh;
+            background:#111827;
+            padding:30px;
+            position:fixed;
+            left:0;
+            top:0;
+
+        }
+
+        .sidebar h2{
+            color:#60a5fa;
+            margin-bottom:40px;
+        }
+
+        .sidebar button{
+
+            width:100%;
+            margin-top:15px;
+            text-align:left;
+            background:#1e293b;
+
+        }
+
+        .sidebar button:hover{
+            background:#2563eb;
+        }
+
+        .main-content{
+
+            margin-left:270px;
+            padding:40px;
+            width:100%;
+
+        }
+
+        .section{
+            display:none;
+        }
+
+        .active{
+            display:block;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Patient Panel</h2>
+
+        <button onclick="showSection('aiSection')">
+            AI Symptom Checker
+        </button>
+
+        <button onclick="showSection('bookSection')">
+            Book Appointment
+        </button>
+
+        <button onclick="showSection('appointmentSection')">
+            My Appointments
+        </button>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- AI SECTION -->
+
+        <div id="aiSection" class="section active">
+
+            <h1>AI Symptom Checker</h1>
+
+            <input
+                    type="text"
+                    id="symptoms"
+                    placeholder="Enter symptoms">
+
+            <br>
+
+            <button onclick="checkSymptoms()">
+                Check Symptoms
+            </button>
+
+            <div id="result"></div>
+
+        </div>
+
+
+
+        <!-- BOOK APPOINTMENT -->
+
+        <div id="bookSection" class="section">
+
+            <h1>Book Appointment</h1>
+
+            <input
+                    type="number"
+                    id="doctorId"
+                    placeholder="Enter Doctor ID">
+
+            <br>
+
+            <input
+                    type="date"
+                    id="appointmentDate">
+
+            <br>
+
+            <input
+                    type="text"
+                    id="appointmentTime"
+                    placeholder="Enter Time (Example: 11:00 AM)">
+
+            <br>
+
+            <button onclick="bookAppointment()">
+                Book Appointment
+            </button>
+
+        </div>
+
+
+
+        <!-- MY APPOINTMENTS -->
+
+        <div id="appointmentSection" class="section">
+
+            <h1>My Appointments</h1>
+
+            <button onclick="loadAppointments()">
+                Load My Appointments
+            </button>
+
+            <div id="appointments"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/patient.js"></script>
+
+<script>
+
+function showSection(sectionId){
+
+    const sections =
+        document.querySelectorAll(".section");
+
+    sections.forEach(section => {
+
+        section.classList.remove("active");
+
+    });
+
+    document
+        .getElementById(sectionId)
+        .classList.add("active");
+}
+
+function logout(){
+
+    localStorage.clear();
+
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+
+</html>
