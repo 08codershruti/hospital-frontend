@@ -196,8 +196,128 @@ async function loadAppointments(){
     }
 }
 
+async function loadDoctors() {
 
+    const token =
+        localStorage.getItem("token");
 
+    const response = await fetch(
+        "http://localhost:8080/api/doctors",
+        {
+
+            method:"GET",
+
+            headers:{
+                "Authorization":"Bearer " + token
+            }
+
+        }
+    );
+
+    const doctors =
+        await response.json();
+
+    const dropdown =
+        document.getElementById("doctorId");
+
+    dropdown.innerHTML =
+        `<option value="">
+            Select Doctor
+        </option>`;
+
+    doctors.forEach(d => {
+
+        dropdown.innerHTML += `
+
+            <option value="${d.id}">
+
+                ${d.name}
+                (${d.specialization})
+
+            </option>
+
+        `;
+    });
+}
+async function loadAllDoctors(){
+
+    const token =
+        localStorage.getItem("token");
+
+    try{
+
+        const response = await fetch(
+            "http://localhost:8080/api/doctors",
+            {
+
+                method:"GET",
+
+                headers:{
+                    "Authorization":
+                    "Bearer " + token
+                }
+
+            }
+        );
+
+        const doctors =
+            await response.json();
+
+        let html = "";
+
+        doctors.forEach(d => {
+
+            html += `
+
+                <div class="card">
+
+                    <h2>
+                         ${d.name}
+                    </h2>
+
+                    <p>
+                        Specialization:
+                        ${d.specialization}
+                    </p>
+
+                    <p>
+                        Experience:
+                        ${d.experience} years
+                    </p>
+
+                    <p>
+                        Available Time:
+                        ${d.availableTime}
+                    </p>
+
+                    <p>
+                        Phone:
+                        ${d.phone}
+                    </p>
+
+                    <p>
+                        Consultation Fee:
+                        ₹${d.consultationFee}
+                    </p>
+
+                </div>
+
+            `;
+        });
+
+        document.getElementById(
+            "doctorList"
+        ).innerHTML = html;
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert("Error loading doctors");
+    }
+}
 async function cancelAppointment(id){
 
     const token =
@@ -226,3 +346,4 @@ async function cancelAppointment(id){
     window.location.href = "login.html";
 }
 }
+loadDoctors();

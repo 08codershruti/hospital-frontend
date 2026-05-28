@@ -1,139 +1,236 @@
 async function updateAvailability() {
 
-    const token = localStorage.getItem("token");
+    try {
 
-    const availability =
-        document.getElementById("availability").value;
+        const token = localStorage.getItem("token");
 
-    const doctorId =
-        localStorage.getItem("userId");
+        const availability =
+            document.getElementById("availability").value;
 
-    const response = await fetch(
-        `http://localhost:8080/api/doctors/update/${doctorId}?availableTime=${availability}`,
-        {
-            method: "PUT",
+        const doctorId =
+            localStorage.getItem("userId");
 
-            headers: {
-                "Authorization": "Bearer " + token
+        const response = await fetch(
+            `http://localhost:8080/api/doctors/update/${doctorId}?availableTime=${availability}`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
             }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to update availability");
         }
-    );
 
-    const data = await response.json();
+        alert("Availability Updated Successfully");
 
-    console.log(data);
+    }
+    catch(error){
 
-    alert("Availability Updated");
+        console.log(error);
+
+        alert("Error updating availability");
+    }
 }
 
 
 
 async function loadDoctorAppointments() {
 
-    const token = localStorage.getItem("token");
+    try {
 
-    const userId =
-        localStorage.getItem("userId");
+        const token =
+            localStorage.getItem("token");
 
-    // GET DOCTOR DETAILS
+        const userId =
+            localStorage.getItem("userId");
 
-    const doctorResponse = await fetch(
-        `http://localhost:8080/api/doctors/user/${userId}`,
-        {
-            method: "GET",
+        // GET DOCTOR DETAILS
 
-            headers: {
-                "Authorization": "Bearer " + token
+        const doctorResponse = await fetch(
+            `http://localhost:8080/api/doctors/user/${userId}`,
+            {
+                method: "GET",
+
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
             }
-        }
-    );
+        );
 
-    const doctor =
-        await doctorResponse.json();
+        const doctor =
+            await doctorResponse.json();
 
-    console.log(doctor);
+        // GET APPOINTMENTS
 
-    // LOAD APPOINTMENTS
+        const response = await fetch(
+            `http://localhost:8080/api/appointments/doctor/${doctor.id}`,
+            {
+                method: "GET",
 
-    const response = await fetch(
-        `http://localhost:8080/api/appointments/doctor/${doctor.id}`,
-        {
-            method: "GET",
-
-            headers: {
-                "Authorization": "Bearer " + token
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
             }
+        );
+
+        const data =
+            await response.json();
+
+        console.log(data);
+
+        // =========================
+        // DASHBOARD COUNTS
+        // =========================
+
+        const today =
+            new Date().toISOString().split("T")[0];
+
+        let todayCount = 0;
+        let pendingCount = 0;
+        let completedCount = 0;
+
+        data.forEach(a => {
+
+            if(a.appointmentDate === today){
+                todayCount++;
+            }
+
+            if(
+                a.status &&
+                a.status.toUpperCase() === "PENDING"
+            ){
+                pendingCount++;
+            }
+
+            if(
+                a.status &&
+                a.status.toUpperCase() === "COMPLETED"
+            ){
+                completedCount++;
+            }
+
+        });
+
+        const todayElement =
+            document.getElementById("todayCount");
+
+        const pendingElement =
+            document.getElementById("pendingCount");
+
+        const completedElement =
+            document.getElementById("completedCount");
+
+        if(todayElement){
+            todayElement.innerText = todayCount;
         }
-    );
 
-    const data = await response.json();
+        if(pendingElement){
+            pendingElement.innerText = pendingCount;
+        }
 
-console.log(data);
+        if(completedElement){
+            completedElement.innerText = completedCount;
+        }
 
-alert(JSON.stringify(data));
+        // =========================
+        // APPOINTMENT CARDS
+        // =========================
 
-let html = "";
+        let html = "";
 
-    data.forEach(a => {
+        data.forEach(a => {
 
-        html += `
+            html += `
 
-            <div class="card">
+                <div class="card">
 
-                <h3>
-                    Appointment ID:
-                    ${a.id}
-                </h3>
+                    <h3>
+                        Appointment ID: ${a.id}
+                    </h3>
 
-                <p>
-                    Date:
-                    ${a.appointmentDate}
-                </p>
+                    <p>
+                        Date: ${a.appointmentDate}
+                    </p>
 
-                <p>
-                    Time:
-                    ${a.appointmentTime}
-                </p>
+                    <p>
+                        Time: ${a.appointmentTime}
+                    </p>
 
-                <p>
-                    Status:
-                    ${a.status}
-                </p>
+                    <p>
+                        Status: ${a.status}
+                    </p>
 
-                <button
-                    onclick="completeAppointment(${a.id})">
+                    ${
+                        a.status !== "COMPLETED"
+                        ?
+                        `<button class="action-btn"
+                            onclick="completeAppointment(${a.id})">
+                            Mark Completed
+                        </button>`
+                        :
+                        ""
+                    }
 
-                    Mark Completed
+                </div>
 
-                </button>
+            `;
+        });
 
-            </div>
+        document.getElementById("appointments")
+            .innerHTML = html;
 
-        `;
-    });
+    }
+    catch(error){
 
-    document.getElementById("appointments")
-        .innerHTML = html;
+        console.log(error);
+
+        alert("Error loading appointments");
+    }
 }
 
 
 
 async function completeAppointment(id) {
 
-    const token = localStorage.getItem("token");
+    try {
 
-    await fetch(
-        `http://localhost:8080/api/doctors/complete/${id}`,
-        {
-            method: "PUT",
+        const token =
+            localStorage.getItem("token");
 
-            headers: {
-                "Authorization": "Bearer " + token
+        await fetch(
+            `http://localhost:8080/api/doctors/complete/${id}`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
             }
-        }
-    );
+        );
 
-    alert("Appointment Completed");
+        alert("Appointment Completed");
+
+        loadDoctorAppointments();
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        alert("Error completing appointment");
+    }
+}
+
+
+
+// AUTO LOAD WHEN PAGE OPENS
+
+window.onload = function(){
 
     loadDoctorAppointments();
-}
+
+};

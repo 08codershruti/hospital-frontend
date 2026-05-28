@@ -15,36 +15,63 @@ async function register(){
     const role =
         document.getElementById("role").value;
 
-    const response = await fetch(
-        "http://localhost:8080/api/users/register",
-        {
+    try{
 
-            method:"POST",
+        const response = await fetch(
+            "http://localhost:8080/api/users/register",
+            {
 
-            headers:{
-                "Content-Type":"application/json"
-            },
+                method:"POST",
 
-            body: JSON.stringify({
+                headers:{
+                    "Content-Type":"application/json"
+                },
 
-                name:name,
-                email:email,
-                phone:phone,
-                password:password,
-                role:role
+                body:JSON.stringify({
 
-            })
+                    name:name,
+                    email:email,
+                    phone:phone,
+                    password:password,
+                    role:role
 
+                })
+
+            }
+        );
+
+
+
+        // RESPONSE HANDLE
+
+        if(response.ok){
+
+            const data = await response.json();
+
+            console.log(data);
+
+            alert("Registration Successful");
+
+            window.location.href =
+                "login.html";
         }
-    );
 
-    const data = await response.text();
+        else{
 
-console.log(data);
+            const errorText =
+                await response.text();
 
+            console.log(errorText);
 
+            alert(errorText);
+        }
 
-    alert("Registration Successful");
+    }
 
-    window.location.href = "login.html";
+    catch(error){
+
+        console.log(error);
+
+        alert("Server Error");
+    }
 }

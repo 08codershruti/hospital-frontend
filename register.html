@@ -5,7 +5,8 @@
 
     <title>Register</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
 
@@ -13,18 +14,10 @@
             margin:0;
             padding:0;
             box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
         }
 
         body{
-
-            font-family:Arial;
-
-            background:
-            linear-gradient(
-            to right,
-            #e0f2fe,
-            #f8fafc
-            );
 
             min-height:100vh;
 
@@ -32,146 +25,136 @@
             justify-content:center;
             align-items:center;
 
-            padding:20px;
-
+            background:#f4f8fc;
         }
 
         .register-card{
 
-            width:100%;
-            max-width:400px;
+    width:380px;
 
-            background:white;
+    background:white;
 
-            padding:25px;
+    padding:25px;
 
-            border-radius:20px;
+    border-radius:20px;
 
-            box-shadow:
-            0 10px 30px rgba(0,0,0,0.12);
-
-        }
+    box-shadow:
+    0 4px 20px rgba(0,0,0,.08);
+}
 
         .register-card h1{
 
-            margin-bottom:6px;
+    font-size:30px;
 
-            color:#0f172a;
+    color:#0ea5e9;
 
-            font-size:32px;
-
-            text-align:center;
-
-        }
+    margin-bottom:8px;
+}
 
         .subtitle{
 
-            color:gray;
+            color:#64748b;
 
-            margin-bottom:22px;
+            margin-bottom:25px;
 
-            text-align:center;
-
-            font-size:14px;
-
+            font-size:15px;
         }
 
         .input-group{
 
-            margin-top:14px;
-
+            margin-top:18px;
         }
 
         .input-group label{
 
             display:block;
 
-            margin-bottom:6px;
-
-            font-weight:bold;
+            margin-bottom:8px;
 
             color:#334155;
 
-            font-size:14px;
+            font-size:15px;
 
+            font-weight:500;
         }
 
-        .input-group input,
-        .input-group select{
+        input,
+        select{
 
             width:100%;
 
             padding:12px;
 
-            border-radius:10px;
+            border:2px solid #dbeafe;
 
-            border:2px solid #cbd5e1;
+            border-radius:12px;
+
+            background:white;
+
+            color:#1e293b;
 
             font-size:15px;
 
             outline:none;
-
         }
 
-        .input-group input:focus,
-        .input-group select:focus{
+        input:focus,
+        select:focus{
 
             border-color:#0ea5e9;
-
         }
 
         .register-btn{
 
             width:100%;
 
-            padding:13px;
+            padding:12px;
 
-            margin-top:22px;
+            margin-top:25px;
 
             border:none;
 
-            border-radius:10px;
+            border-radius:12px;
 
             background:#0ea5e9;
 
             color:white;
 
-            font-size:17px;
+            font-size:16px;
 
-            font-weight:bold;
+            font-weight:600;
 
             cursor:pointer;
 
-            transition:0.3s;
-
+            transition:.3s;
         }
 
         .register-btn:hover{
 
             background:#0284c7;
-
         }
 
-        .login-text{
+        .login-link{
 
             text-align:center;
 
-            margin-top:18px;
+            margin-top:20px;
 
-            color:gray;
-
-            font-size:14px;
-
+            color:#64748b;
         }
 
-        .login-text a{
+        .login-link a{
 
-            color:#0284c7;
+            color:#0ea5e9;
 
             text-decoration:none;
 
-            font-weight:bold;
+            font-weight:600;
+        }
 
+        .login-link a:hover{
+
+            text-decoration:underline;
         }
 
     </style>
@@ -185,9 +168,7 @@
     <h1>Create Account</h1>
 
     <p class="subtitle">
-
-        Smart Hospital Registration Portal
-
+        Register to access Smart Hospital System
     </p>
 
     <div class="input-group">
@@ -260,14 +241,12 @@
 
     </button>
 
-    <div class="login-text">
+    <div class="login-link">
 
         Already have an account?
 
         <a href="login.html">
-
             Login Here
-
         </a>
 
     </div>

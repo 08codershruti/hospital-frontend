@@ -1,191 +1,174 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
-    <title>Smart Hospital Login</title>
+    <meta charset="UTF-8">
 
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Hospital Login</title>
 
     <style>
 
-        body{
+      body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
-            margin:0;
-            padding:0;
-            font-family:Arial;
+    background:linear-gradient(
+        135deg,
+        #eef4ff,
+        #f8fbff,
+        #eaf2ff
+    );
 
-            background:
-            linear-gradient(
-            to right,
-            #e0f2fe,
-            #f8fafc
-            );
+    font-family:'Segoe UI',sans-serif;
+}
 
-            height:100vh;
+.login-card{
 
-            display:flex;
-            justify-content:center;
-            align-items:center;
+    width:450px;
 
-        }
+    background:white;
 
-        .login-card{
+    padding:40px;
 
-            width:420px;
+    border-radius:25px;
 
-            background:white;
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.12);
 
-            padding:40px;
+    color:#1e293b;
+}
 
-            border-radius:25px;
+.login-card h1{
 
-            box-shadow:
-            0 10px 40px rgba(0,0,0,0.15);
+    font-size:42px;
 
-        }
+    margin-bottom:10px;
 
-        .login-card h1{
+    color:#0f172a;
+}
 
-            margin-bottom:10px;
+.subtitle{
 
-            color:#0f172a;
+    color:#64748b;
 
-            font-size:42px;
+    margin-bottom:30px;
+}
 
-        }
+.role-buttons{
 
-        .subtitle{
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
 
-            color:gray;
+.role-buttons button{
 
-            margin-bottom:30px;
+    flex:1;
 
-        }
+    padding:14px;
 
-        .role-container{
+    background:white;
 
-            display:flex;
+    border:2px solid #cbd5e1;
 
-            gap:10px;
+    border-radius:12px;
 
-            margin-bottom:25px;
+    color:#334155;
 
-        }
+    cursor:pointer;
 
-        .role-btn{
+    transition:.3s;
+}
 
-            flex:1;
+.role-buttons button:hover{
 
-            padding:15px;
+    border-color:#0ea5e9;
 
-            border-radius:12px;
+    color:#0ea5e9;
+}
 
-            border:2px solid #cbd5e1;
+input{
 
-            background:white;
+    width:100%;
 
-            cursor:pointer;
+    padding:16px;
 
-            font-weight:bold;
+    margin-top:15px;
 
-            transition:0.3s;
-            color:#0f172a;
+    border:2px solid #dbe4f0;
 
-        }
+    border-radius:14px;
 
-        .role-btn:hover{
+    background:white;
 
-            border-color:#2563eb;
+    color:#0f172a;
 
-            color:#2563eb;
-            
+    font-size:15px;
 
-        }
+    outline:none;
+}
 
-        .input-group{
+input:focus{
 
-            margin-top:20px;
+    border-color:#0ea5e9;
 
-        }
+    box-shadow:
+        0 0 12px rgba(14,165,233,.15);
+}
 
-        .input-group label{
+.login-btn{
 
-            display:block;
+    width:100%;
 
-            margin-bottom:8px;
+    margin-top:25px;
 
-            font-weight:bold;
+    padding:16px;
 
-            color:#334155;
+    border:none;
 
-        }
+    border-radius:14px;
 
-        .input-group input{
+    background:#0ea5e9;
 
-            width:100%;
+    color:white;
 
-            padding:15px;
+    font-size:18px;
 
-            border-radius:12px;
+    font-weight:600;
 
-            border:2px solid #cbd5e1;
+    cursor:pointer;
 
-            font-size:16px;
+    transition:.3s;
+}
 
-        }
+.login-btn:hover{
 
-        .login-btn{
+    background:#0284c7;
+}
 
-            width:100%;
+.register-link{
 
-            padding:16px;
+    text-align:center;
 
-            margin-top:30px;
+    margin-top:25px;
 
-            border:none;
+    color:#64748b;
+}
 
-            border-radius:12px;
+.register-link a{
 
-            background:#0ea5e9;
+    color:#0284c7;
 
-            color:white;
+    text-decoration:none;
 
-            font-size:18px;
-
-            font-weight:bold;
-
-            cursor:pointer;
-
-            transition:0.3s;
-
-        }
-
-        .login-btn:hover{
-
-            background:#0284c7;
-
-        }
-
-        .register-text{
-
-            text-align:center;
-
-            margin-top:25px;
-
-            color:gray;
-
-        }
-
-        .register-text a{
-
-            color:#0284c7;
-
-            text-decoration:none;
-
-            font-weight:bold;
-
-        }
+    font-weight:600;
+}
 
     </style>
 
@@ -199,63 +182,50 @@
 
     <p class="subtitle">
 
-        Smart Hospital Management System
+        Login to continue your healthcare journey
 
     </p>
 
-    <div class="role-container">
+    <div class="role-buttons">
 
-        <button class="role-btn">
-            Patient
-        </button>
+        <button>Patient</button>
 
-        <button class="role-btn">
-            Doctor
-        </button>
+        <button>Doctor</button>
 
-        <button class="role-btn">
-            Admin
-        </button>
+        <button>Admin</button>
 
     </div>
 
-    <form id="loginForm">
+    <input
+            type="email"
+            id="email"
+            placeholder="Enter Email">
 
-        <div class="input-group">
+    <input
+            type="password"
+            id="password"
+            placeholder="Enter Password">
+            <div class="forgot-link">
 
-            <label>Email Address</label>
+    <a href="forgot-password.html"
+   style="display:block;
+          margin-top:10px;
+          color:#0284c7;
+          text-decoration:none;">
+    Forgot Password?
+</a>
 
-            <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter Email"
-                    required>
+</div>
 
-        </div>
+    <button
+            class="login-btn"
+            onclick="login()">
 
-        <div class="input-group">
+        Sign In
 
-            <label>Password</label>
+    </button>
 
-            <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter Password"
-                    required>
-
-        </div>
-
-        <button
-                type="submit"
-                class="login-btn">
-
-            Sign In
-
-        </button>
-
-    </form>
-
-    <div class="register-text">
+    <div class="register-link">
 
         Don't have an account?
 
